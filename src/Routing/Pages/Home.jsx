@@ -6,7 +6,7 @@ export const Home = () => {
   return (
     <div>
       <RouterNav/>
-      <Outlet/>
+      <Outlet/> // 
       
     </div>
   )
