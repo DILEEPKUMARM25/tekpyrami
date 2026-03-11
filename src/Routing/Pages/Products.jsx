@@ -1,70 +1,58 @@
-import { useEffect, useMemo, useState } from "react";
-import useDebouce from "./CustomHook/useDebouce";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import useDebouce from './CustomHook/useDebouce'
+import './Products.css'
 
- 
 function Products() {
-  const [products, setproducts] = useState([]);
-  const [search, setSearch] = useState(""); //mirror
- 
-  const navigate = useNavigate();
- 
-  const debouncedSearch = useDebouce(search, 2000);
- 
+  const [products, setproducts] = useState([])
+  const [search, setSearch] = useState('')
+
+  const navigate = useNavigate()
+  const debouncedSearch = useDebouce(search, 2000)
+
   useEffect(() => {
     async function fetchData() {
-      const response = await fetch("https://dummyjson.com/products?limit=100");
-      const data = await response.json();
-      setproducts(data.products);
-      // console.log(data.products);
+      const response = await fetch('https://dummyjson.com/products?limit=200')
+      const data = await response.json()
+      setproducts(data.products)
     }
-    fetchData();
-  }, []);
- 
-  // const filterdProducts = products.filter((product) =>
-  //   //exp fun
-  //   product.title.toLowerCase().includes(debouncedSearch.toLowerCase()),
-  // );
- 
+    fetchData()
+  }, [])
+
   const filterdProducts = useMemo(() => {
     return products.filter((product) =>
       product.title.toLowerCase().includes(debouncedSearch.toLowerCase()),
-    );
-  }, [products, debouncedSearch]);
- 
-  // console.log(filterdProducts);
+    )
+  }, [products, debouncedSearch])
+
   return (
-    <>
-      <h1>Products page</h1>
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
- 
-      <div style={{ display: "flex", flexWrap: "wrap" }}>
+    <section className="products-page">
+      <div className="page-head">
+        <h1>Products</h1>
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Search products"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      <div className="products-grid">
         {filterdProducts.map((product) => (
-          <div
-            style={{
-              border: "2px solid black",
-              padding: "8px",
-              borderRadius: "10px",
-              margin: "5px",
-            }}
-            key={product.id}
-          >
-            <img src={product.thumbnail} alt="" />
+          <article className="product-card" key={product.id}>
+            <img className="product-thumb" src={product.thumbnail} alt={product.title} />
             <h4>Title: {product.title}</h4>
-            <h5>Price: {product.price}</h5>
+            <h5>Price: ${product.price}</h5>
             <h5>Rating: {product.rating}</h5>
-            <button onClick={() => navigate(`/products/${product.id}`)}>
-              view details
+            <button className="primary-btn" onClick={() => navigate(`/products/${product.id}`)}>
+              View details
             </button>
-          </div>
+          </article>
         ))}
       </div>
-    </>
-  );
+    </section>
+  )
 }
- 
-export default Products;
+
+export default Products

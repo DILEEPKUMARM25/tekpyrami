@@ -1,35 +1,38 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
- 
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import './ProductDetails.css'
+
 function ProductDetails() {
-  const [product, setProduct] = useState({});
- 
-  const { id } = useParams();
-  //   console.log(id, "checking params");
- 
+  const [product, setProduct] = useState({})
+
+  const { id } = useParams()
+
   useEffect(() => {
     async function fetchProductDetails() {
-      const response = await fetch(`https://dummyjson.com/products/${id}`);
-      const data = await response.json();
-      setProduct(data);
-      console.log(data);
+      const response = await fetch(`https://dummyjson.com/products/${id}`)
+      const data = await response.json()
+      setProduct(data)
     }
-    fetchProductDetails();
-  }, []);
- 
+
+    fetchProductDetails()
+  }, [id])
+
   return (
-    <div>
-      <h1>Product details page</h1>
-      <img src={product.thumbnail} alt={product.title} />
-      <h2>{product.title}</h2>
-      <h3>{product.price}</h3>
-      <h3>{product.rating}</h3>
- 
-      <p>{product.brand}</p>
-      <p>{product.category}</p>
-      <p>{product.description}</p>
-    </div>
-  );
+    <section className="details-page">
+      <h1>Product Details</h1>
+      <div className="details-card">
+        <img className="details-thumb" src={product.thumbnail} alt={product.title} />
+        <div className="details-info">
+          <h2>{product.title}</h2>
+          <h3>Price: ${product.price}</h3>
+          <h3>Rating: {product.rating}</h3>
+          <p><strong>Brand:</strong> {product.brand}</p>
+          <p><strong>Category:</strong> {product.category}</p>
+          <p>{product.description}</p>
+        </div>
+      </div>
+    </section>
+  )
 }
- 
-export default ProductDetails;
+
+export default ProductDetails
